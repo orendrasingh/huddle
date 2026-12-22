@@ -1,6 +1,13 @@
 # huddle
 
+> **The free, open-source alternative to Kahoot, Mentimeter and AhaSlides.**
+
+No participant caps, no paywalls, no "upgrade to Pro" pop-ups mid-event — just your slides, your crowd, and their phones.
+Run it on [quiz.orendra.com](https://quiz.orendra.com) or self-host the whole thing with one `docker compose up`.
+
 **Free, open-source live quizzes, polls, word clouds and slides for any crowd** — team all-hands, parties, workshops, meetups and community nights. Players join from their phone with a 6-digit PIN. No app, no account.
+
+[GitHub](https://github.com/orendrasingh/huddle) · [Live demo](https://quiz.orendra.com) · [Sponsor](https://github.com/sponsors/orendrasingh)
 
 ---
 

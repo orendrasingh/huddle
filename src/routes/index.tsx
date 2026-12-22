@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "huddle — Live Quiz, Poll & Word Cloud App for Any Crowd" },
-      { name: "description", content: "Run live trivia, polls and word clouds your crowd joins by game PIN from any phone. Perfect for parties, all-hands and workshops. Free and open source." },
-      { property: "og:title", content: "huddle — Live Quiz, Poll & Word Cloud App for Any Crowd" },
-      { property: "og:description", content: "Run live trivia, polls and word clouds your crowd joins by game PIN from any phone. Perfect for parties, all-hands and workshops. Free and open source." },
+      { title: "huddle — Free Kahoot, Mentimeter & AhaSlides Alternative" },
+      { name: "description", content: "The free, open-source alternative to Kahoot, Mentimeter & AhaSlides. Run live quizzes, polls, word clouds & slides with no paywalls or player caps." },
+      { property: "og:title", content: "huddle — Free Kahoot, Mentimeter & AhaSlides Alternative" },
+      { property: "og:description", content: "The free, open-source alternative to Kahoot, Mentimeter & AhaSlides. Run live quizzes, polls, word clouds & slides with no paywalls or player caps." },
     ],
   }),
   component: Home,
@@ -28,6 +28,31 @@ function Home() {
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Logo />
         <div className="flex items-center gap-2">
+          <a
+            href="https://github.com/orendrasingh/huddle"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="huddle on GitHub"
+            title="View on GitHub"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-secondary"
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/orendrasingh/huddle"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star huddle on GitHub"
+            title="Star huddle on GitHub"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold hover:bg-secondary"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.92 5.92 6.54.95-4.73 4.61 1.12 6.51L12 17.44l-5.85 3.05 1.12-6.51L2.54 9.37l6.54-.95L12 2.5z" />
+            </svg>
+            <span className="hidden sm:inline">Star</span>
+          </a>
           <DonateButton label="Sponsor" className="hidden sm:inline-flex" />
           {user ? (
             <Link to="/dashboard" className="rounded-full px-4 py-2 font-bold hover:bg-secondary">My sessions</Link>
@@ -108,7 +133,7 @@ function Home() {
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-6xl px-6 pb-16">
         <div className="card-ink flex flex-col items-start gap-5 rounded-3xl bg-accent p-8 sm:flex-row sm:items-center">
           <div className="text-5xl">💛</div>
           <div className="flex-1">
@@ -118,6 +143,41 @@ function Home() {
           <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="chunky rounded-full bg-btn px-6 py-3 font-display text-lg font-bold text-btn-foreground">Sponsor huddle</a>
         </div>
       </section>
+
+      <footer className="mx-auto flex max-w-6xl flex-col items-center gap-4 border-t-2 border-ink/10 px-6 py-10 sm:flex-row sm:justify-between">
+        <div className="flex items-center gap-3">
+          <Logo />
+          <span className="text-sm text-muted-foreground">Free & open source</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <a
+            href="https://github.com/orendrasingh/huddle"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="chunky inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-bold hover:bg-accent"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            Source code
+          </a>
+          <a
+            href="https://github.com/orendrasingh/huddle"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star huddle on GitHub"
+            className="chunky inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-bold hover:bg-accent"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.92 5.92 6.54.95-4.73 4.61 1.12 6.51L12 17.44l-5.85 3.05 1.12-6.51L2.54 9.37l6.54-.95L12 2.5z" />
+            </svg>
+            Star on GitHub
+          </a>
+          <a href={DONATE_URL} target="_blank" rel="noopener noreferrer" className="rounded-full px-3 py-2 text-sm font-bold hover:bg-secondary">
+            💛 Sponsor
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -80,8 +80,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "huddle — Live Quiz, Poll & Word Cloud App for Any Crowd" },
-      { name: "description", content: "Run live trivia, polls and word clouds your crowd joins by game PIN from any phone. Perfect for parties, all-hands and workshops. Free and open source." },
+      { title: "huddle — Free Kahoot, Mentimeter & AhaSlides Alternative" },
+      { name: "description", content: "The free, open-source alternative to Kahoot, Mentimeter & AhaSlides. Run live quizzes, polls, word clouds & slides with no paywalls or player caps." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -14,7 +14,7 @@ import {
 import { submitAnswer } from "@/lib/room.functions";
 import { buzz, play } from "@/lib/sound";
 import { themeOf, themeStyle } from "@/lib/theme";
-import { useNow, useRoomLive } from "@/lib/use-room";
+import { useNow, usePlayerLive } from "@/lib/use-room";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/play/$roomId")({
@@ -32,7 +32,6 @@ export const Route = createFileRoute("/play/$roomId")({
 
 function Play() {
   const { roomId } = Route.useParams();
-  const { room, players, responses, loaded } = useRoomLive(roomId);
   const submit = useServerFn(submitAnswer);
   const now = useNow(500);
   const [me, setMe] = useState<{ playerId: string; token: string } | null | undefined>(undefined);
@@ -40,19 +39,20 @@ function Play() {
   const lastFeedback = useRef("");
   const channel = useRef<RealtimeChannel | null>(null);
   const lastReact = useRef(0);
+  const { room, player, players, mine: myAnswers, slideResponses, loaded } = usePlayerLive(roomId, me === undefined ? undefined : (me?.playerId ?? null));
 
   useEffect(() => {
     const raw = localStorage.getItem(`huddle:player:${roomId}`);
     setMe(raw ? JSON.parse(raw) : null);
-    const ch = supabase.channel(`reactions-${roomId}`).subscribe();
+    // Send-only: phones never subscribe, so a tap reaches the host without fanning out to every phone.
+    const ch = supabase.channel(`reactions-${roomId}`);
     channel.current = ch;
     return () => { supabase.removeChannel(ch); };
   }, [roomId]);
 
   const settings = settingsOf(room?.settings);
-  const player = players.find((p) => p.id === me?.playerId);
   const q = room?.questions[room.current_index];
-  const mine = room ? responses.filter((r) => r.player_id === me?.playerId && r.question_index === room.current_index) : [];
+  const mine = room ? myAnswers.filter((r) => r.question_index === room.current_index) : [];
   const answered = q ? mine.length >= answerLimit(q.type) : false;
   const rank = player ? [...players].sort((a, b) => b.score - a.score).findIndex((p) => p.id === player.id) + 1 : 0;
 
@@ -87,15 +87,21 @@ function Play() {
     if (t - lastReact.current < 700) return;
     lastReact.current = t;
     buzz(10);
-    void channel.current?.send({ type: "broadcast", event: "react", payload: { e } });
+    const ch = channel.current;
+    if (!ch) return;
+    if (ch.state === "joined") { void ch.send({ type: "broadcast", event: "react", payload: { e } }); return; }
+    // Older self-hosted Realtime lacks REST broadcast: join once and use the socket instead.
+    ch.httpSend("react", { e }).catch(() => {
+      if (ch.state !== "joined") ch.subscribe((st) => { if (st === "SUBSCRIBED") void ch.send({ type: "broadcast", event: "react", payload: { e } }); });
+    });
   }
 
   if (!loaded || me === undefined) return <Shell>Loading…</Shell>;
   if (!room) return <Shell>Room not found. <Link to="/" className="underline">Home</Link></Shell>;
-  if (!me || (players.length && !player)) return <Shell>You're not in this room yet. <Link to="/join" search={{ pin: room.pin }} className="underline">Join</Link></Shell>;
+  if (!me || !player) return <Shell>You're not in this room yet. <Link to="/join" search={{ pin: room.pin }} className="underline">Join</Link></Shell>;
 
   const theme = themeOf(room.theme);
-  const qResponses = responses.filter((r) => r.question_index === room.current_index);
+  const qResponses = slideResponses.filter((r) => r.question_index === room.current_index);
 
   return (
     <div className="flex min-h-[100dvh] flex-col" style={themeStyle(room.theme)}>
